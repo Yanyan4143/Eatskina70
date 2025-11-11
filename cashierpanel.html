@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cafe+Brasil&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>Eatskina — Foods & Drinks</title>
+</head>
+<body>
+
+<header>
+    <div>Eatskina— Foods & Drinks</div>
+    <div class="header-buttons">
+        <button id="goToCart">Home</button>
+        <button id="openAdd">Add Item</button>
+        <button class="menu-btn" id="menuBtn">History</button>
+        <button id="openRemove">Remove Item</button>
+        <button id="logoutBtn">Logout</button>
+        <button class="burger-btn" id="burgerBtn">☰</button>
+        <div class="burger-dropdown" id="burgerDropdown">
+            <button id="openAddMobile">Add Item</button>
+            <button id="openRemoveMobile">Remove Item</button>
+            <button class="menu-btn" id="menuBtnMobile">History</button>
+            <button id="cartBtnMobile">Cart</button>
+            <button id="goToCartMobile">Checkout</button>
+        </div>
+    </div>
+</header>
+
+<div class="layout">
+    <section class="card">
+        <input id="search" type="search" placeholder="Search item or barcode...">
+        <select id="categoryFilter">
+            <option value="all">All categories</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Junk Food">Junk Food</option>
+        </select>
+        <div id="inventory" class="inventory-grid"></div>
+    </section>
+
+    <aside class="card">
+        <div id="cartWrapper">
+            <div class="cart" id="cartPanel">
+                <div style="display:flex;justify-content:space-between;align-items:center"><strong>Cart</strong></div>
+                <div class="cart-lines" id="cartLines"></div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <div>
+                            <div>Subtotal</div>
+                            <div id="subtotal">₱0.00</div>
+                        </div>
+                        <div>
+                            <div>Cash</div>
+                            <input id="cashInput" type="text" placeholder="0.00">
+                            <div>Change: ₱<span id="changeOutput">0.00</span></div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:8px">
+                        <button id="checkoutBtn">Checkout</button>
+                        <button id="clearCart" class="btn-ghost">Clear Cart</button>
+                    </div>
+                </div>
+            </div>
+            <!-- History Panel -->
+            <div class="history-panel" id="historyPanel">
+            <h3>Sales History</h3>
+            <div id="historyList"></div>
+
+    <!-- Export Buttons: static -->
+        <div id="exportButtons" style="display:flex; gap:50px; justify-content:center; margin-top:12px; position:sticky; bottom:-2%; background:#0b1220; padding:18px 0; z-index:10;">
+        <button id="exportExcelBtn" class="btn-add">Export Excel</button>
+        <button id="exportPdfBtn" class="btn-add">Export PDF</button>
+       </div>
+    </div>
+
+
+        </div>
+    </aside>
+</div>
+
+<!-- Add Item Modal -->
+<div id="addItemModal" class="modal">
+    <div class="modal-content">
+        <h3>Add New Item</h3>
+        <input type="text" id="newItemName" placeholder="Item Name">
+        <input type="number" id="newItemPrice" placeholder="Price">
+        <select id="newItemCategory">
+            <option value="Drinks">Drinks</option>
+            <option value="Junk Food">Junk Food</option>
+        </select>
+        <input type="file" id="newItemImage" accept="image/*">
+        <button id="saveNewItem">Save Item</button>
+        <button id="cancelNewItem" class="btn-ghost">Cancel</button>
+    </div>
+</div>
+
+<!-- Remove Item Modal -->
+<div id="removeItemModal" class="modal">
+    <div class="modal-content">
+        <h3>Remove Item</h3>
+        <div id="removeItemList" style="max-height:250px; overflow:auto; display:flex; flex-direction:column; gap:6px;"></div>
+        <button id="cancelRemoveItem" class="btn-ghost">Close</button>
+    </div>
+</div>
+
+<script>
+// Redirect if not logged in as Cashier
+const user = JSON.parse(localStorage.getItem('pos_user') || '{}');
+if(!user.username || user.role !== 'Cashier'){
+    alert('Please login as Cashier!');
+    window.location.href = 'index.html';
+}
+</script>
+
+<!-- Libraries for export -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+<script src="js/main.js"></script>
+</body>
+</html>

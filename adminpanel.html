@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cafe+Brasil&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/adminpanel.css">
+<title>Eatskina — Admin Panel</title>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-header">Admin Panel</div>
+    <div class="sidebar-nav">
+        <button class="nav-btn active" data-tab="dashboardTab">Dashboard</button>
+        <button class="nav-btn" data-tab="inventoryTab">Inventory</button>
+        <button class="nav-btn" data-tab="salesTab">Sales</button>
+        <button class="nav-btn" data-tab="auditTab">Audit Logs</button>
+        <button class="nav-btn" id="logoutBtn">Logout</button>
+    </div>
+</div>
+
+<div class="main-content">
+    <header>
+        <h1>Eatskina Admin Panel</h1>
+    </header>
+
+    <main>
+        <!-- Dashboard Tab -->
+        <div id="dashboardTab" class="tab-content">
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <h3>Total Sales</h3>
+                    <p id="totalSales">₱0.00</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Items</h3>
+                    <p id="totalItems">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <p id="totalUsers">0</p>
+                </div>
+            </div>
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Daily Sales</h3>
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Category Sales</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Top Items</h3>
+                    <canvas id="topItemsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Tab -->
+        <div id="inventoryTab" class="tab-content" style="display:none;">
+            <h3>Inventory</h3>
+            <div class="list-container" id="inventoryList"></div>
+        </div>
+
+        <!-- Sales Tab -->
+        <div id="salesTab" class="tab-content" style="display:none;">
+            <h3>Sales History</h3>
+            <div class="list-container" id="salesList"></div>
+        </div>
+
+        <!-- Audit Tab -->
+        <div id="auditTab" class="tab-content" style="display:none;">
+            <h3>Audit Logs</h3>
+            <div class="list-container" id="auditList"></div>
+        </div>
+    </main>
+</div>
+
+<!-- Charts.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/adminpanel.js"></script>
+</body>
+</html>
